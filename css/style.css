@@ -1,0 +1,1098 @@
+/* ========================================
+   01. Global Settings 全站設定
+======================================== */
+
+:root {
+    --background: #161A25;
+    --card: #232837;
+    --card-hover: #2D3043;
+    --primary: #B9A6E8;
+    --text: #F4F0E7;
+    --muted: #A7A9B7;
+    --border: #303544;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+section {
+    scroll-margin-top: 100px;
+}
+
+/* ========================================
+   02. Navigation 導覽列
+======================================== */
+
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: rgba(22, 26, 37, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 0;
+}
+
+.nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo i {
+    color: var(--primary);
+    margin-right: 8px;
+}
+
+.logo:hover {
+    color: var(--text);
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+/* ========================================
+   03. Hero 主視覺
+======================================== */
+
+.hero-section {
+    padding: 72px 0;
+}
+
+.hero-content h1 {
+    font-size: clamp(42px, 5vw, 76px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin-bottom: 12px;
+}
+
+.hero-content h2 {
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 24px;
+}
+
+.hero-content > p {
+    max-width: 430px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.hero-image {
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+}
+
+.start-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 24px;
+    margin-top: 12px;
+    border-radius: 8px;
+    background-color: var(--primary);
+    color: #252033;
+    font-weight: 600;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.start-button:hover {
+    color: #252033;
+    transform: scale(1.05);
+    box-shadow: 0 0 22px rgba(185, 166, 232, 0.3);
+}
+
+.start-button:active {
+    transform: scale(0.96);
+}
+
+.hero-content .hero-note {
+    margin-top: 22px;
+    font-size: 12px;
+}
+
+/* ========================================
+   04. Section Heading 區塊標題
+======================================== */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.section-heading h2 {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+/* ========================================
+   05. Choose Your Mood 情境卡片
+======================================== */
+
+.mood-section {
+    padding: 24px 0 55px;
+}
+
+.mood-card {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    background-color: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                background-color 0.3s ease;
+}
+
+.mood-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    background-color: var(--card-hover);
+    border-color: var(--primary);
+}
+
+.mood-image {
+    width: 100%;
+    aspect-ratio: 2.3 / 1;
+    object-fit: cover;
+}
+
+.mood-content {
+    padding: 18px;
+}
+
+.mood-content h3 {
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.mood-content p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.mood-content span {
+    color: #9393AA;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.mood-card.active {
+    border-color: var(--primary);
+    background-color: #302C47;
+}
+
+/* ========================================
+   06. Featured Tracks 音樂卡片
+======================================== */
+
+.music-section {
+    padding: 24px 0 65px;
+}
+
+.track-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease,
+                background-color 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.track-card:hover {
+    transform: translateY(-6px) scale(1.025);
+    background-color: var(--card-hover);
+    border-color: #777098;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* 正方形音樂封面 */
+
+.track-cover {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+}
+
+.track-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.track-card:hover .track-cover img {
+    transform: scale(1.06);
+}
+
+.track-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 18px;
+}
+
+.track-info h3 {
+    font-size: 15px;
+    line-height: 1.4;
+    margin-bottom: 6px;
+}
+
+.artist {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.track-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+.track-bottom span {
+    color: #9393AA;
+    font-size: 9px;
+    letter-spacing: 0.8px;
+}
+
+/* 播放按鈕 */
+
+.play-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--primary);
+    color: #302941;
+    cursor: pointer;
+    transition: transform 0.25s ease,
+                background-color 0.25s ease;
+}
+
+.play-button:hover {
+    transform: scale(1.15);
+    background-color: #D0C1F5;
+}
+
+.play-button:active {
+    transform: scale(0.92);
+}
+
+/* 音樂播放狀態，預留給 JavaScript */
+
+.track-card.playing {
+    border-color: var(--primary);
+    background-color: #302C47;
+    box-shadow: 0 0 18px rgba(185, 166, 232, 0.2);
+}
+
+/* ========================================
+   07. About LOFI ROOM
+======================================== */
+
+.about-section {
+    padding: 10px 0 65px;
+}
+
+.about-card {
+    padding: 38px;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.about-card h2 {
+    font-size: 28px;
+    line-height: 1.4;
+    margin-top: 12px;
+}
+
+.about-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.about-card .about-note {
+    color: var(--primary);
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+/* ========================================
+   08. Footer 頁尾
+======================================== */
+
+.site-footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 0;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-inner i {
+    color: var(--primary);
+    margin-right: 8px;
+}
+
+.footer-inner p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 6px 0 0;
+}
+
+/* ========================================
+   09. Responsive Design 響應式設計
+======================================== */
+
+@media (max-width: 767px) {
+
+    .site-nav {
+        padding: 16px 0;
+    }
+
+    .nav-inner {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .nav-links {
+        gap: 22px;
+    }
+
+    .hero-section {
+        padding: 40px 0;
+    }
+
+    .hero-content h1 {
+        font-size: 44px;
+    }
+
+    .hero-content h2 {
+        font-size: 20px;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+
+    .track-info {
+        padding: 12px;
+    }
+
+    .track-info h3 {
+        font-size: 13px;
+    }
+
+    .track-bottom {
+        flex-wrap: wrap;
+    }
+
+    .play-button {
+        width: 34px;
+        height: 34px;
+    }
+
+    .about-card {
+        padding: 24px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* 減少動態效果的無障礙設定 */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* Navigation Active State */
+
+.nav-links a {
+    position: relative;
+    padding-bottom: 6px;
+}
+
+/* 目前所在區塊 */
+.nav-links a.active {
+    color: var(--primary);
+    text-shadow: 0 0 12px rgba(185, 166, 232, 0.4);
+}
+
+/* 底部指示線 */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--primary);
+    transition: width 0.12s ease;
+}
+
+/* 指示線展開動畫 */
+.nav-links a.active::after {
+    width: 100%;
+}
+
+
+/* ========================================
+   10. Mood Filter 情境音樂篩選
+======================================== */
+
+/* 被選取的情境卡片 */
+
+.mood-card.active {
+    border-color: var(--primary);
+    background-color: #302C47;
+    box-shadow: 0 0 18px rgba(185, 166, 232, 0.2);
+}
+
+/* Show All 按鈕 */
+
+/* Show All Button */
+
+.reset-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 9px 20px;
+    border-radius: 50px;
+
+    background: rgba(185, 166, 232, 0.10);
+    border: 1px solid rgba(185, 166, 232, 0.35);
+    color: var(--primary);
+
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* 滑鼠移入效果 */
+
+.reset-button:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #252033;
+
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px rgba(185, 166, 232, 0.3);
+}
+
+/* 按壓效果 */
+
+.reset-button:active {
+    transform: scale(0.95);
+}
+
+/* 圖示旋轉動畫 */
+
+.reset-button i {
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+
+.reset-button:hover i {
+    transform: rotate(-90deg);
+}
+
+/* 未篩選時隱藏按鈕 */
+
+.reset-button[hidden] {
+    display: none;
+}
+
+
+
+/* 鍵盤操作時的焦點外框 */
+
+.mood-card:focus-visible,
+.reset-button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+
+/* ========================================
+   11. Music Player 音樂控制面板
+======================================== */
+
+.music-player {
+    margin-top: 32px;
+    padding: 24px;
+
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* 歌曲資訊區域 */
+
+.player-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+
+    margin-bottom: 20px;
+}
+
+.player-song {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+/* 耳機圖示 */
+
+.player-song > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+
+    background: #302C47;
+    color: var(--primary);
+    border-radius: 12px;
+
+    font-size: 22px;
+}
+
+.player-label {
+    color: var(--primary);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.player-song h3 {
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 600;
+    margin: 4px 0;
+    overflow-wrap: anywhere;
+}
+
+.player-song p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0;
+}
+
+/* ========================================
+   Playback Progress 播放進度條
+======================================== */
+
+.progress-control {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.progress-control span {
+    min-width: 36px;
+    color: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   Volume Control 音量控制
+======================================== */
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.volume-control i {
+    color: var(--primary);
+    font-size: 16px;
+}
+
+#volume-slider {
+    width: 150px;
+}
+
+#volume-value {
+    min-width: 40px;
+    color: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   Range Slider 滑桿共用樣式
+======================================== */
+
+.music-player input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    min-width: 0;
+    height: 6px;
+    margin: 8px 0;
+
+    background: linear-gradient(
+        to right,
+        var(--primary) 0%,
+        var(--primary) var(--fill, 0%),
+        #414355 var(--fill, 0%),
+        #414355 100%
+    );
+
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+#progress-slider {
+    flex: 1;
+    --fill: 0%;
+}
+
+#volume-slider {
+    --fill: 70%;
+}
+
+/* Chrome、Edge、Safari 滑桿圓點 */
+
+.music-player input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 14px;
+    height: 14px;
+
+    background: var(--primary);
+    border: none;
+    border-radius: 50%;
+
+    transition: transform 0.15s ease,
+                box-shadow 0.15s ease;
+}
+
+.music-player input[type="range"]:hover::-webkit-slider-thumb {
+    transform: scale(1.25);
+    box-shadow: 0 0 12px rgba(185, 166, 232, 0.5);
+}
+
+/* Firefox 滑桿圓點 */
+
+.music-player input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+
+    background: var(--primary);
+    border: none;
+    border-radius: 50%;
+
+    transition: transform 0.15s ease,
+                box-shadow 0.15s ease;
+}
+
+.music-player input[type="range"]:hover::-moz-range-thumb {
+    transform: scale(1.25);
+    box-shadow: 0 0 12px rgba(185, 166, 232, 0.5);
+}
+
+/* 尚未選擇歌曲的停用狀態 */
+
+.music-player input:disabled,
+.music-player button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* 鍵盤操作焦點 */
+
+.music-player input:focus-visible,
+.music-player button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 5px;
+}
+
+/* ========================================
+   Responsive Design 手機版調整
+======================================== */
+
+@media (max-width: 767px) {
+
+    .music-player {
+        padding: 18px;
+        margin-top: 24px;
+    }
+
+    .player-song {
+        gap: 12px;
+    }
+
+    .player-song > i {
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+    }
+
+    .player-song h3 {
+        font-size: 14px;
+    }
+
+    .progress-control {
+        gap: 8px;
+    }
+
+    #volume-slider {
+        flex: 1;
+        width: auto;
+    }
+}
+
+/* Mute Button 靜音按鈕 */
+
+#mute-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#mute-button:hover {
+    background: rgba(185, 166, 232, 0.15);
+}
+
+
+/* ========================================
+   12. Repeat Button 循環重播功能
+======================================== */
+
+/* 播放器按鈕排列 */
+
+.player-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+/* Default 預設狀態 */
+
+.repeat-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    flex-shrink: 0;
+
+    background: rgba(185, 166, 232, 0.08);
+    border: 1px solid rgba(185, 166, 232, 0.25);
+    border-radius: 50%;
+
+    color: var(--muted);
+    font-size: 15px;
+
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+/* Hover 滑鼠移入 */
+
+.repeat-button:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+    transform: scale(1.08);
+}
+
+/* 按壓效果 */
+
+.repeat-button:active {
+    transform: scale(0.95);
+}
+
+/* Active 開啟循環重播 */
+
+.repeat-button.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #252033;
+
+    box-shadow: 0 0 15px rgba(185, 166, 232, 0.3);
+}
+
+/* 鍵盤操作焦點 */
+
+.repeat-button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+
+/* 手機版調整 */
+
+@media (max-width: 767px) {
+
+    .player-actions {
+        gap: 8px;
+    }
+
+    .repeat-button {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+    }
+
+}
+
+/* ========================================
+   13. Playback Mode 播放模式選單
+======================================== */
+
+/* 下拉選單容器 */
+
+.playback-menu {
+    min-width: 210px;
+    padding: 8px;
+    margin-top: 10px !important;
+
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+
+    z-index: 1050;
+}
+
+/* 選單標題 */
+
+.playback-menu .dropdown-header {
+    padding: 10px 12px;
+
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+}
+
+/* Default 選項預設狀態 */
+
+.playback-menu .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 12px;
+    margin: 3px 0;
+
+    color: var(--text);
+    background: transparent;
+    border-radius: 8px;
+
+    font-size: 13px;
+    cursor: pointer;
+
+    transition: background-color 0.15s ease,
+                color 0.15s ease;
+}
+
+/* 選項圖示 */
+
+.playback-menu .dropdown-item > i:first-child {
+    width: 18px;
+    text-align: center;
+    color: var(--primary);
+}
+
+/* Hover 滑鼠移入 */
+
+.playback-menu .dropdown-item:hover,
+.playback-menu .dropdown-item:focus {
+    background-color: var(--card-hover);
+    color: var(--primary);
+}
+
+/* Active 目前選取的模式 */
+
+.playback-menu .dropdown-item.active {
+    background-color: #403650;
+    color: var(--primary);
+}
+
+/* 勾選圖示 */
+
+.playback-menu .mode-check {
+    margin-left: auto;
+    color: var(--primary);
+    font-size: 12px;
+    visibility: hidden;
+}
+
+/* 只顯示目前模式的勾選圖示 */
+
+.playback-menu .dropdown-item.active .mode-check {
+    visibility: visible;
+}
+
+/* 選單展開時的按鈕效果 */
+
+#playback-mode-button[aria-expanded="true"] {
+    border-color: var(--primary);
+}
+
+/* 手機版調整 */
+
+@media (max-width: 767px) {
+
+    .playback-menu {
+        min-width: 190px;
+    }
+
+    .playback-menu .dropdown-item {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+}
+
+/* ========================================
+   14. Hero Video 動態首頁影片
+======================================== */
+
+video.hero-image {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: 1392 / 956;
+    object-fit: cover;
+
+    border-radius: 20px;
+    overflow: hidden;
+
+    background-color: var(--card);
+}

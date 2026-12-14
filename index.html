@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LOFI ROOM | Music for Quiet Moments</title>
+    <!-- Favicon 網站圖示 -->
+    <link rel="icon" type="image/png" href="image/favicon.png?v=2">
+    <meta name="description" content="Discover relaxing lo-fi music for studying, relaxing and quiet moments.">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- 01 Navigation -->
+    <nav id="navigation" class="site-nav">
+        <div class="container nav-inner">
+
+            <a href="#home" class="logo">
+                <i class="fa-solid fa-headphones"></i>
+                LOFI ROOM
+            </a>
+
+            <div class="nav-links">
+                <a href="#home" class="active" aria-current="location">Home</a>
+                <a href="#mood">Mood</a>
+                <a href="#music">Music</a>
+                <a href="#about">About</a>
+            </div>
+
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- 02 Hero -->
+        <section id="home" class="hero-section">
+
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-6 hero-content animate__animated animate__fadeInUp">
+
+                    <h1>LOFI ROOM</h1>
+
+                    <h2>Music for quiet moments.</h2>
+
+                    <p>
+                        Soft beats, warm textures, and a world outside
+                        on pause. Find your rhythm. Make yourself at home.
+                    </p>
+
+                    <a href="#music" class="start-button" id="start-listening">
+                        <i class="fa-solid fa-play"></i>
+                        Start Listening
+                    </a>
+
+                    <p class="hero-note">
+                        <i class="fa-solid fa-headphones"></i>
+                        Best enjoyed with headphones.
+                    </p>
+
+                </div>
+
+                <div class="col-lg-6">
+
+                    <video class="hero-image animate__animated animate__fadeIn" autoplay loop muted playsinline
+                        poster="image/hero.png" aria-label="A cozy lo-fi room overlooking rainy Tokyo at night">
+
+                        <source src="image/tokyo-rain.mp4" type="video/mp4">
+
+                    </video>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- 03 Choose Your Mood -->
+        <section id="mood" class="mood-section">
+
+            <div class="section-heading">
+                <h2>Choose Your Mood</h2>
+                <p>A soundtrack for whatever mood you're in.</p>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- Study -->
+                <div class="col-md-4">
+                    <button type="button" class="mood-card" data-mood="study">
+
+                        <img src="image/study.png" class="mood-image" alt="Quiet study desk">
+
+                        <div class="mood-content">
+                            <h3>Study</h3>
+                            <p>A little focus, a little flow.</p>
+                            <span>SOFT BEATS · CLEAR MIND</span>
+                        </div>
+
+                    </button>
+                </div>
+
+                <!-- Relax -->
+                <div class="col-md-4">
+                    <button type="button" class="mood-card" data-mood="relax">
+
+                        <img src="image/relax.png" class="mood-image" alt="Warm and relaxing living room">
+
+                        <div class="mood-content">
+                            <h3>Relax</h3>
+                            <p>Let the day drift away.</p>
+                            <span>WARM TEXTURES · SLOW DAYS</span>
+                        </div>
+
+                    </button>
+                </div>
+
+                <!-- Night -->
+                <div class="col-md-4">
+                    <button type="button" class="mood-card" data-mood="night">
+
+                        <img src="image/night.png" class="mood-image" alt="Peaceful city at night">
+
+                        <div class="mood-content">
+                            <h3>Night</h3>
+                            <p>For the hours that are yours.</p>
+                            <span>DEEP CUTS · LATE HOURS</span>
+                        </div>
+
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- 04 Featured Tracks -->
+        <section id="music" class="music-section">
+
+            <div class="section-heading">
+                <h2>Featured Tracks</h2>
+
+                <p id="filter-status" aria-live="polite">
+                    Handpicked for your next quiet moment.
+                </p>
+
+                <button type="button" id="reset-mood" class="reset-button" hidden>
+                    <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                    Show All
+                </button>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- Track 1 -->
+                <div class="col-6 col-lg-3">
+                    <article class="track-card" data-track="rain" data-mood="study night">
+                        <div class="track-cover">
+                            <img src="image/rain.png" alt="Rain on the Windowsill album cover">
+                        </div>
+
+                        <div class="track-info">
+                            <h3>Rain on the Windowsill</h3>
+                            <p class="artist">sleepy june</p>
+
+                            <div class="track-bottom">
+                                <span>MELLOW / 72 BPM</span>
+
+                                <button type="button" class="play-button" aria-label="Play Rain on the Windowsill">
+                                    <i class="fa-solid fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                    </article>
+                </div>
+
+                <!-- Track 2 -->
+                <div class="col-6 col-lg-3">
+                    <article class="track-card" data-track="peach" data-mood="study relax">
+
+                        <div class="track-cover">
+                            <img src="image/peach.png" alt="Peach Sky album cover">
+                        </div>
+
+                        <div class="track-info">
+                            <h3>Peach Sky</h3>
+                            <p class="artist">mellow fields</p>
+
+                            <div class="track-bottom">
+                                <span>DREAMY / 68 BPM</span>
+
+                                <button type="button" class="play-button" aria-label="Play Peach Sky">
+                                    <i class="fa-solid fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                    </article>
+                </div>
+
+                <!-- Track 3 -->
+                <div class="col-6 col-lg-3">
+                    <article class="track-card" data-track="train" data-mood="night">
+                        <div class="track-cover">
+                            <img src="image/train.png" alt="The Last Train Home album cover">
+                        </div>
+
+                        <div class="track-info">
+                            <h3>The Last Train Home</h3>
+                            <p class="artist">midnight sketches</p>
+
+                            <div class="track-bottom">
+                                <span>LATE NIGHT / 76 BPM</span>
+
+                                <button type="button" class="play-button" aria-label="Play The Last Train Home">
+                                    <i class="fa-solid fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                    </article>
+                </div>
+
+                <!-- Track 4 -->
+                <div class="col-6 col-lg-3">
+                    <article class="track-card" data-track="sunday" data-mood="relax">
+
+                        <div class="track-cover">
+                            <img src="image/sunday.png" alt="Sunday Slowly album cover">
+                        </div>
+
+                        <div class="track-info">
+                            <h3>Sunday, Slowly</h3>
+                            <p class="artist">paper lantern</p>
+
+                            <div class="track-bottom">
+                                <span>EASY / 65 BPM</span>
+
+                                <button type="button" class="play-button" aria-label="Play Sunday Slowly">
+                                    <i class="fa-solid fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                    </article>
+                </div>
+
+            </div>
+
+        </section>
+        <!-- Music Player Control Panel -->
+
+        <div class="music-player" id="music-player">
+
+            <!-- 歌曲資訊 -->
+
+            <div class="player-header">
+
+                <div class="player-song">
+
+                    <i class="fa-solid fa-headphones"></i>
+
+                    <div>
+                        <span class="player-label">NOW PLAYING</span>
+
+                        <h3 id="player-title">Select a track</h3>
+
+                        <p id="player-artist">Enjoy your quiet moment.</p>
+                    </div>
+
+                </div>
+
+                <div class="player-actions">
+
+                    <!-- Playback Mode 播放模式選單 -->
+
+                    <div class="dropdown">
+
+                        <button type="button" id="playback-mode-button" class="repeat-button" data-bs-toggle="dropdown"
+                            aria-expanded="false" aria-label="Playback mode" title="Playback mode">
+
+                            <i class="fa-solid fa-list-ul" aria-hidden="true"></i>
+
+                        </button>
+
+                        <!-- 播放模式選項 -->
+
+                        <div class="dropdown-menu dropdown-menu-end playback-menu"
+                            aria-labelledby="playback-mode-button">
+
+                            <h6 class="dropdown-header">
+                                PLAYBACK MODE
+                            </h6>
+
+                            <!-- 單次播放 -->
+
+                            <button type="button" class="dropdown-item active" data-mode="once" aria-pressed="true">
+
+                                <i class="fa-solid fa-play"></i>
+                                <span>Play Once</span>
+                                <i class="fa-solid fa-check mode-check"></i>
+
+                            </button>
+
+                            <!-- 自動續播 -->
+
+                            <button type="button" class="dropdown-item" data-mode="autoplay" aria-pressed="false">
+
+                                <i class="fa-solid fa-list-ul"></i>
+                                <span>Autoplay</span>
+                                <i class="fa-solid fa-check mode-check"></i>
+
+                            </button>
+
+                            <!-- 單曲循環 -->
+
+                            <button type="button" class="dropdown-item" data-mode="repeat-one" aria-pressed="false">
+
+                                <i class="fa-solid fa-repeat"></i>
+                                <span>Repeat One</span>
+                                <i class="fa-solid fa-check mode-check"></i>
+
+                            </button>
+
+                            <!-- 清單循環 -->
+
+                            <button type="button" class="dropdown-item" data-mode="repeat-all" aria-pressed="false">
+
+                                <i class="fa-solid fa-arrows-rotate"></i>
+                                <span>Repeat All</span>
+                                <i class="fa-solid fa-check mode-check"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Play / Pause 播放與暫停 -->
+
+                    <button type="button" id="player-toggle" class="play-button" aria-label="Play" disabled>
+
+                        <i class="fa-solid fa-play"></i>
+
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- 播放進度條 -->
+
+            <div class="progress-control">
+
+                <span id="current-time">0:00</span>
+
+                <input type="range" id="progress-slider" min="0" max="1" value="0" step="0.1"
+                    aria-label="Playback progress" disabled>
+
+                <span id="duration-time">0:00</span>
+
+            </div>
+
+            <!-- 音量控制條 -->
+
+            <div class="volume-control">
+
+                <button type="button" id="mute-button" aria-label="Mute">
+
+                    <i class="fa-solid fa-volume-high"></i>
+
+                </button>
+
+                <input type="range" id="volume-slider" min="0" max="100" value="70" aria-label="Volume">
+
+                <span id="volume-value">70%</span>
+
+            </div>
+
+        </div>
+        <!-- 05 About LOFI ROOM -->
+        <section id="about" class="about-section">
+
+            <div class="about-card">
+
+                <div class="row align-items-center g-4">
+
+                    <div class="col-md-5">
+                        <span class="eyebrow">ABOUT THE ROOM</span>
+
+                        <h2>
+                            Less noise.<br>
+                            More room to just be.
+                        </h2>
+                    </div>
+
+                    <div class="col-md-7">
+                        <p>
+                            LOFI ROOM is a little corner of the internet
+                            for slowing down. We bring together mellow beats,
+                            nostalgic sounds, and cozy scenes to keep you
+                            company through deep focus, slow evenings,
+                            and everything in between.
+                        </p>
+
+                        <p class="about-note">
+                            <i class="fa-regular fa-heart"></i>
+                            No rush. No noise. Just good music.
+                        </p>
+                        <!-- AI Content Disclosure AI 使用聲明 -->
+
+                        <p class="ai-note">
+                            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                            All music and animated video content were generated
+                            using Google Gemini. LOFI ROOM is a non-commercial
+                            educational project.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- 06 Footer -->
+    <footer class="site-footer">
+
+        <div class="container footer-inner">
+
+            <div>
+                <i class="fa-solid fa-headphones"></i>
+                LOFI ROOM
+                <p>Music for quiet moments.</p>
+            </div>
+
+            <p>&copy; 2026 LOFI ROOM. Created by Ian Wang.</p>
+
+        </div>
+
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

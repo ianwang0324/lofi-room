@@ -391,6 +391,19 @@ async function togglePlayback(card) {
 
             await audio.play();
 
+            // GA4 - Music Play Tracking
+            if (audio === currentAudio && !audio.paused) {
+
+                window.dataLayer = window.dataLayer || [];
+
+                window.dataLayer.push({
+                    event: "music_play",
+                    track_id: card.dataset.track,
+                    track_name: card.querySelector("h3").textContent.trim()
+                });
+
+            }
+
         } catch (error) {
 
             if (audio === currentAudio &&
